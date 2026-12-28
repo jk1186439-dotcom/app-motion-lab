@@ -249,6 +249,102 @@ test('14 other apps regression spot-check', async ({ page }) => {
   assertClean(page);
 });
 
+
+test('15 long-press tolerance cancels, menu focus management + aria-label', async ({ page }) => {
+  await gotoTma(page);
+  await openConv(page, 'p-ana');
+  const msg = page.getByTestId('tma-msg').last();
+  await msg.scrollIntoViewIfNeeded();
+  const label = await msg.getAttribute('aria-label');
+  expect(label).toMatch(/，\d{2}:\d{2}，/);
+  // move 24px during press -> beyond 10px tolerance, no menu
+  await msg.evaluate(async (el) => {
+    const r = el.getBoundingClientRect();
+    const x = r.left + 60, y = r.top + 20;
+    el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }));
+    el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: x + 24, clientY: y }));
+    await new Promise((res) => setTimeout(res, 450));
+    el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x + 24, clientY: y }));
+  });
+  await expect(page.getByTestId('tma-context-menu')).toHaveCount(0);
+  // move only 5px -> within tolerance, menu opens and focuses first item
+  await msg.evaluate(async (el) => {
+    const r = el.getBoundingClientRect();
+    const x = r.left + 60, y = r.top + 20;
+    el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }));
+    el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: x + 5, clientY: y + 3 }));
+    await new Promise((res) => setTimeout(res, 450));
+    el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x + 5, clientY: y + 3 }));
+  });
+  await expect(page.getByTestId('tma-context-menu')).toBeVisible();
+  await expect(page.getByTestId('tma-context-menu')).toHaveAttribute('role', 'menu');
+  await expect(page.getByTestId('tma-menu-copy')).toHaveAttribute('role', 'menuitem');
+  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement)?.dataset.testid)).toBe('tma-menu-copy');
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement)?.dataset.testid)).toBe('tma-menu-reply');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('tma-context-menu')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement)?.dataset.testid)).toBe('tma-msg');
+  results['长按容差+菜单焦点'] = `移24px取消/移5px触发，首项聚焦，方向键移动，Esc关闭焦点归还，aria-label=${label}`;
+  assertClean(page);
+});
+
+test('16 scrolling chat closes context menu; glass nav isolation/overscroll', async ({ page }) => {
+  await gotoTma(page);
+  await openConv(page, 'p-ana');
+  const msg = page.getByTestId('tma-msg').last();
+  await msg.scrollIntoViewIfNeeded();
+  await msg.evaluate((el) => {
+    (el as HTMLElement).focus();
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  });
+  await expect(page.getByTestId('tma-context-menu')).toBeVisible();
+  await page.getByTestId('tma-msg-list').evaluate((el) => {
+    el.scrollTop = Math.max(0, el.scrollTop - 120);
+    el.dispatchEvent(new Event('scroll'));
+  });
+  await expect(page.getByTestId('tma-context-menu')).toHaveCount(0);
+  const css = await page.evaluate(() => {
+    const list = document.querySelector('[data-testid="tma-msg-list"]') as HTMLElement;
+    const composer = document.querySelector('[data-testid="tma-composer"]') as HTMLElement;
+    return {
+      overscroll: getComputedStyle(list).overscrollBehaviorY,
+      isolation: getComputedStyle(composer).isolation,
+      z: getComputedStyle(composer).zIndex,
+    };
+  });
+  expect(css.overscroll).toBe('contain');
+  expect(css.isolation).toBe('isolate');
+  expect(css.z).toBe('20');
+  results['滚动关菜单+层级'] = `scroll 关闭菜单，overscroll=${css.overscroll} isolation=${css.isolation} composer z=${css.z}`;
+  assertClean(page);
+});
+
+test('17 swipe-reply velocity gate: slow drag no fire, fast flick fires', async ({ page }) => {
+  await gotoTma(page);
+  await openConv(page, 'p-lin');
+  const swipe = async (stepPx: number, stepMs: number, steps: number) => {
+    await page.getByTestId('tma-msg').nth(1).scrollIntoViewIfNeeded();
+    await page.getByTestId('tma-msg').nth(1).evaluate(async (el, arg) => {
+      const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }));
+      for (let i = 1; i <= arg.steps; i++) {
+        await new Promise((res) => setTimeout(res, arg.stepMs));
+        el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: x - arg.stepPx * i, clientY: y }));
+      }
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x - arg.stepPx * arg.steps, clientY: y }));
+    }, { stepPx, stepMs, steps });
+  };
+  await swipe(10, 130, 7); // -70px slowly: past 56px but below velocity gate
+  await page.waitForTimeout(350);
+  await expect(page.getByTestId('tma-reply-bar')).toHaveCount(0);
+  await swipe(18, 15, 4); // -72px fast flick
+  await expect(page.getByTestId('tma-reply-bar')).toBeVisible();
+  results['左滑速度门'] = '慢拖-70px不触发，快滑-72px触发回复';
+  assertClean(page);
+});
+
 test.afterAll(() => {
   fs.mkdirSync('tests/reports', { recursive: true });
   const rows = Object.entries(results).map(([k, v]) => `| ${k} | 通过 | ${v} |`).join('\n');

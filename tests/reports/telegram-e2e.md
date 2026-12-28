@@ -16,3 +16,6 @@
 | 375px | 通过 | overflow=0，发送钮 44x44 |
 | 路由恢复+静默发送+emoji面板 | 通过 | 刷新恢复 Ana，emoji 插入，长按静默发送带🔕 |
 | 其他App回归 | 通过 | chat 发送/music 播放/settings 加载正常 |
+| 长按容差+菜单焦点 | 通过 | 移24px取消/移5px触发，首项聚焦，方向键移动，Esc关闭焦点归还，aria-label=Ana，08:24，Ship it 🚀 |
+| 滚动关菜单+层级 | 通过 | scroll 关闭菜单，overscroll=contain isolation=isolate composer z=20 |
+| 左滑速度门 | 通过 | 慢拖-70px不触发，快滑-72px触发回复 |

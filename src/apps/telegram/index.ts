@@ -3,7 +3,7 @@
 import { btn, h } from '../../lib/dom';
 import type { AppModule, Ctx, Theme } from '../../lib/types';
 import { badgePop } from '../../motion/ui';
-import { TMA, pullOffset, swipeReplyTriggered } from './tokens';
+import { TMA, longPressWithinTolerance, pullOffset, swipeReplyTriggered } from './tokens';
 import { EMOJIS, MEMBERS, STICKERS, type Conv, type Msg, type TmaState } from './data';
 import {
   advanceStatus, archiveConv, canWrite, clearHistory, deleteConv, deleteMessage,
@@ -12,21 +12,21 @@ import {
 } from './store';
 
 const CSS = `
-.tma{--tma-glass-saturate:${TMA.glass.saturate};height:100%;display:flex;flex-direction:column;overflow:hidden;background:${TMA.color.canvasLight};color:${TMA.color.textLight};font-size:${TMA.size.fontBubble}px;position:relative}
+.tma{--tma-glass-saturate:${TMA.glass.saturate};isolation:isolate;height:100%;display:flex;flex-direction:column;overflow:hidden;background:${TMA.color.canvasLight};color:${TMA.color.textLight};font-size:${TMA.size.fontBubble}px;position:relative}
 html[data-theme="dark"] .tma{background:${TMA.color.canvasDark};color:${TMA.color.textDark}}
 html[data-theme="glass"] .tma{background:rgba(255,255,255,.35);color:${TMA.color.textLight}}
 .tma *{box-sizing:border-box;min-width:0}
 .tma button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:${TMA.size.touchMin}px}
 .tma button:focus-visible,.tma input:focus-visible,.tma [tabindex]:focus-visible{outline:2px solid ${TMA.color.accent};outline-offset:2px}
-.tma-top{display:flex;align-items:center;gap:4px;padding:8px 10px;min-height:56px;border-bottom:1px solid rgba(142,142,147,.25);flex:none}
+.tma-top{display:flex;align-items:center;gap:4px;padding:8px 10px;min-height:56px;position:relative;z-index:${TMA.z.nav};isolation:isolate;border-bottom:1px solid rgba(142,142,147,.25);flex:none}
 .tma-top h2{font-size:20px;margin:0;flex:1}
 .tma-icon{width:${TMA.size.touchMin}px;height:${TMA.size.touchMin}px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none;color:${TMA.color.accent}}
 .tma-icon:active{background:rgba(0,136,204,.14)}
 .tma-search{flex:1;height:40px;border:0;border-radius:12px;padding:0 12px;background:rgba(142,142,147,.16);color:inherit;font-size:16px}
-.tma-cats{display:flex;gap:6px;padding:6px 10px;overflow-x:auto;flex:none;scrollbar-width:none}
+.tma-cats{display:flex;gap:6px;padding:6px 10px;overflow-x:auto;flex:none;scrollbar-width:none;overscroll-behavior:contain}
 .tma-chip{padding:0 14px;border-radius:999px;background:rgba(142,142,147,.16);font-size:15px;white-space:nowrap}
 .tma-chip[aria-pressed="true"]{background:${TMA.color.accent};color:#fff;font-weight:600}
-.tma-scroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
+.tma-scroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .tma-pull{text-align:center;color:${TMA.color.secondary};font-size:13px;height:0;overflow:hidden}
 .tma-rowwrap{position:relative;overflow:hidden}
 .tma-rowactions{position:absolute;right:0;top:0;bottom:0;display:flex}
@@ -46,7 +46,7 @@ html[data-theme="dark"] .tma-preview{color:${TMA.color.secondaryDark}}
 .tma-time{color:${TMA.color.secondary};font-size:${TMA.size.fontTime}px;flex:none}
 .tma-badge{background:${TMA.color.accent};color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
 .tma-badge.muted{background:${TMA.color.secondary}}
-.tma-tabbar{height:${TMA.size.navHeight}px;flex:none;display:flex;position:relative;border-top:1px solid rgba(142,142,147,.25);background:rgba(255,255,255,.82);padding-bottom:env(safe-area-inset-bottom)}
+.tma-tabbar{height:${TMA.size.navHeight}px;flex:none;display:flex;position:relative;z-index:${TMA.z.nav};isolation:isolate;border-top:1px solid rgba(142,142,147,.25);background:rgba(255,255,255,.82);padding-bottom:env(safe-area-inset-bottom)}
 html[data-theme="dark"] .tma-tabbar{background:rgba(33,33,33,.85)}
 html[data-theme="glass"] .tma-tabbar{background:rgba(255,255,255,.42);backdrop-filter:blur(${TMA.glass.blur}px) saturate(var(--tma-glass-saturate));-webkit-backdrop-filter:blur(${TMA.glass.blur}px) saturate(var(--tma-glass-saturate))}
 @supports not (backdrop-filter:blur(1px)){html[data-theme="glass"] .tma-tabbar{background:rgba(255,255,255,.92)}}
@@ -54,7 +54,7 @@ html[data-theme="glass"] .tma-tabbar{background:rgba(255,255,255,.42);backdrop-f
 .tma-tab[aria-current="page"]{color:${TMA.color.accentActive}}
 .tma-tab .ic{font-size:22px;line-height:1}
 .tma-indicator{position:absolute;top:6px;height:52px;border-radius:16px;background:rgba(64,167,227,.18);transition:transform ${TMA.glass.indicatorMs}ms ${TMA.motion.easeOutBack};z-index:0}
-.tma-chatbg{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 10px 16px;background:${TMA.color.chatBgLight};display:flex;flex-direction:column;gap:3px}
+.tma-chatbg{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:12px 10px 16px;background:${TMA.color.chatBgLight};display:flex;flex-direction:column;gap:3px}
 html[data-theme="dark"] .tma-chatbg{background:${TMA.color.chatBgDark}}
 html[data-theme="glass"] .tma-chatbg{background:rgba(230,235,238,.55)}
 .tma-msgrow{display:flex;position:relative;touch-action:pan-y}
@@ -87,30 +87,30 @@ html[data-theme="dark"] .tma-msgrow.peer .tma-bubble{background:${TMA.color.bubb
 .tma-mention{color:${TMA.color.accent};font-weight:600}
 .tma-msgrow.me .tma-msgrow.me .tma-preview{color:rgba(255,255,255,.78)}
 .tma-mention{color:#D6EFFF;text-decoration:underline}
-.tma-pinnedbar{flex:none;display:flex;gap:8px;align-items:center;padding:6px 12px;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(142,142,147,.25);font-size:14px}
+.tma-pinnedbar{flex:none;position:relative;z-index:${TMA.z.nav};display:flex;gap:8px;align-items:center;padding:6px 12px;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(142,142,147,.25);font-size:14px}
 html[data-theme="dark"] .tma-pinnedbar{background:rgba(33,33,33,.92)}
-.tma-composer{flex:none;display:flex;align-items:flex-end;gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(142,142,147,.25)}
+.tma-composer{flex:none;position:relative;z-index:${TMA.z.nav};isolation:isolate;display:flex;align-items:flex-end;gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(142,142,147,.25)}
 html[data-theme="dark"] .tma-composer{background:rgba(33,33,33,.95)}
 html[data-theme="glass"] .tma-composer{background:rgba(255,255,255,.5);backdrop-filter:blur(${TMA.glass.blur}px) saturate(var(--tma-glass-saturate));-webkit-backdrop-filter:blur(${TMA.glass.blur}px) saturate(var(--tma-glass-saturate))}
 .tma-input{flex:1;min-height:${TMA.size.composerHeight}px;max-height:110px;border:0;background:transparent;color:inherit;font-size:17px;padding:10px 6px;resize:none;font-family:inherit}
 .tma-send{width:44px;height:44px;border-radius:50%;background:${TMA.color.accentActive};color:#fff;display:grid;place-items:center;font-size:19px;flex:none;transition:transform 180ms ${TMA.motion.easeOutBack},background 180ms}
 .tma-send.mic{background:transparent;color:${TMA.color.accent};font-size:22px}
-.tma-replybar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(255,255,255,.94);font-size:14px;border-top:1px solid rgba(142,142,147,.2)}
+.tma-replybar{flex:none;position:relative;z-index:${TMA.z.nav};display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(255,255,255,.94);font-size:14px;border-top:1px solid rgba(142,142,147,.2)}
 html[data-theme="dark"] .tma-replybar{background:rgba(33,33,33,.95)}
-.tma-panel{flex:none;max-height:264px;overflow-y:auto;background:rgba(255,255,255,.96);border-top:1px solid rgba(142,142,147,.25);padding:8px}
+.tma-panel{flex:none;position:relative;z-index:${TMA.z.nav};max-height:264px;overflow-y:auto;overscroll-behavior:contain;background:rgba(255,255,255,.96);border-top:1px solid rgba(142,142,147,.25);padding:8px}
 html[data-theme="dark"] .tma-panel{background:rgba(33,33,33,.97)}
 .tma-paneltabs{display:flex;gap:6px;margin-bottom:6px}
 .tma-emojigrid{display:grid;grid-template-columns:repeat(8,1fr)}
 .tma-emojigrid button{font-size:26px;border-radius:10px}
 .tma-stickergrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tma-stickergrid button{height:76px;border-radius:14px;background:rgba(0,136,204,.08);display:grid;place-items:center}
-.tma-menuwrap{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.32);display:grid;place-items:center;padding:20px}
+.tma-menuwrap{position:absolute;inset:0;z-index:${TMA.z.menu};isolation:isolate;background:rgba(0,0,0,.32);display:grid;place-items:center;padding:20px}
 .tma-menu{background:rgba(255,255,255,.92);backdrop-filter:blur(20px) saturate(1.8);border-radius:18px;min-width:230px;overflow:hidden;color:#000;box-shadow:0 16px 44px rgba(0,0,0,.3)}
 html[data-theme="dark"] .tma-menu{background:rgba(44,44,46,.94);color:#fff}
 .tma-menu button{display:flex;width:100%;align-items:center;gap:10px;padding:0 16px;font-size:16px;text-align:left}
 .tma-menu button+button{border-top:1px solid rgba(142,142,147,.25)}
 .tma-menu .danger{color:${TMA.color.danger}}
-.tma-channelbar{flex:none;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(142,142,147,.25)}
+.tma-channelbar{flex:none;position:relative;z-index:${TMA.z.nav};isolation:isolate;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(142,142,147,.25)}
 html[data-theme="dark"] .tma-channelbar{background:rgba(33,33,33,.95)}
 .tma-primary{background:${TMA.color.accent};color:#fff;border-radius:12px;padding:0 20px;font-weight:600;flex:1}
 .tma-ghostbtn{border:1px solid rgba(142,142,147,.5);border-radius:12px;padding:0 16px}
@@ -128,10 +128,10 @@ html[data-theme="dark"] .tma-typing{background:${TMA.color.bubbleInDark}}
 .tma-typing i{width:7px;height:7px;border-radius:50%;background:${TMA.color.secondary};animation:tmaBlink 1.1s infinite}
 .tma-typing i:nth-child(2){animation-delay:.18s}.tma-typing i:nth-child(3){animation-delay:.36s}
 @keyframes tmaBlink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.tma-overlay{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.tma-overlay{position:absolute;inset:0;z-index:${TMA.z.overlay};isolation:isolate;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
 .tma-overlay .big{width:82%;height:52%;border-radius:16px;background:linear-gradient(160deg,#7EC8E3,#2B86FD 55%,#0B3D66);display:grid;place-items:center;font-size:64px;transition:transform 240ms}
 .tma-empty{text-align:center;color:${TMA.color.secondary};padding:36px 20px}
-.tma-selbar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(255,255,255,.95);border-top:1px solid rgba(142,142,147,.25)}
+.tma-selbar{flex:none;position:relative;z-index:${TMA.z.nav};display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(255,255,255,.95);border-top:1px solid rgba(142,142,147,.25)}
 html[data-theme="dark"] .tma-selbar{background:rgba(33,33,33,.96)}
 @media (prefers-reduced-motion:reduce){.tma *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 `;
@@ -434,7 +434,7 @@ const mod: AppModule = {
       root.append(ov);
       (ov.querySelector('[data-testid="tma-image-close"]') as HTMLElement).focus();
     }
-    function contextMenu(m: Msg): void {
+    function contextMenu(m: Msg, trigger?: HTMLElement): void {
       const items: [string, string, () => void, boolean?][] = [
         ['copy', '📋 复制', () => { void navigator.clipboard?.writeText(m.text).catch(() => undefined); toast('已复制'); }],
         ['reply', '↩ 回复', () => { replyTo = m; render('pop'); }],
@@ -447,17 +447,35 @@ const mod: AppModule = {
         ['select', '☑ 多选', () => { toggleSelect(state, m.id); persist(); render('pop'); }],
         ['delete', '🗑 删除', () => { deleteMessage(state, activeId, m.id); persist(); toast('消息已删除'); render('pop'); }, true],
       ];
-      const menu = h('div', { class: 'tma-menu', role: 'menu', testid: 'tma-context-menu' },
-        ...items.map(([id, label, fn, danger]) => {
-          const b = btn(label, danger ? 'danger' : '', () => { wrap.remove(); fn(); }, `tma-menu-${id}`);
-          b.setAttribute('role', 'menuitem');
-          return b;
-        }));
+      const menu = h('div', { class: 'tma-menu', role: 'menu', 'aria-label': '消息操作', testid: 'tma-context-menu' });
       const wrap = h('div', { class: 'tma-menuwrap', testid: 'tma-menu-wrap' }, menu);
-      wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+      const closeMenu = (restoreFocus = true) => {
+        wrap.remove();
+        if (restoreFocus && trigger?.isConnected) trigger.focus({ preventScroll: true });
+      };
+      (wrap as HTMLElement & { __closeMenu?: () => void }).__closeMenu = () => closeMenu(false);
+      for (const [id, label, fn, danger] of items) {
+        const b = btn(label, danger ? 'danger' : '', () => {
+          closeMenu();
+          fn();
+          // actions that re-render replace the row; refocus the same message
+          const again = root.querySelector<HTMLElement>(`[data-testid="tma-msg"][data-id="${m.id}"]`);
+          if (again && document.activeElement === document.body) again.focus({ preventScroll: true });
+        }, `tma-menu-${id}`);
+        b.setAttribute('role', 'menuitem');
+        menu.append(b);
+      }
+      wrap.addEventListener('click', (e) => { if (e.target === wrap) closeMenu(); });
+      wrap.addEventListener('keydown', (e) => {
+        const itemEls = [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+        const at = itemEls.indexOf(document.activeElement as HTMLElement);
+        if (e.key === 'Escape') { e.preventDefault(); closeMenu(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); itemEls[(at + 1) % itemEls.length]?.focus({ preventScroll: true }); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); itemEls[(at - 1 + itemEls.length) % itemEls.length]?.focus({ preventScroll: true }); }
+      });
       root.append(wrap);
       if (!reduced()) menu.animate([{ transform: 'scale(.86)', opacity: 0, filter: 'blur(6px)' }, { transform: 'scale(1)', opacity: 1, filter: 'blur(0)' }], { duration: dur(220), easing: TMA.motion.easeOutBack, fill: 'both' });
-      (menu.querySelector('button') as HTMLElement | null)?.focus();
+      (menu.querySelector('button') as HTMLElement | null)?.focus({ preventScroll: true });
     }
 
     function renderChat(): HTMLElement {
@@ -508,55 +526,74 @@ const mod: AppModule = {
       for (const m of msgs()) {
         if (m.kind === 'system') { list.append(h('div', { class: 'tma-system', testid: 'tma-system-msg' }, m.text)); continue; }
         const mark = h('span', { class: 'tma-replymark', 'aria-hidden': 'true' }, '↩');
-        const row = h('div', { class: `tma-msgrow ${m.from}`, testid: 'tma-msg', 'data-id': m.id, tabindex: 0, 'aria-label': `${m.from === 'me' ? '我' : m.sender ?? c.name}：${m.text}` });
+        const summary = m.kind === 'voice' ? '语音消息' : m.kind === 'sticker' ? '贴纸' : m.kind === 'image' ? `图片：${m.text}` : m.kind === 'file' ? `文件 ${m.fileName ?? m.text}` : m.text;
+        const row = h('div', { class: `tma-msgrow ${m.from}`, testid: 'tma-msg', 'data-id': m.id, tabindex: 0, 'aria-label': `${m.from === 'me' ? '我' : m.sender ?? c.name}，${m.time}，${summary}` });
         const inner = h('div', { style: 'position:relative;max-width:100%' }, bubbleBody(m),
           ...(m.reaction ? [h('span', { class: 'tma-reaction', testid: 'tma-reaction' }, m.reaction)] : []),
           ...(state.selected.includes(m.id) ? [h('span', { class: 'tma-reaction', style: 'right:auto;left:-8px;background:#0088CC;color:#fff' }, '✓')] : []));
         row.append(inner, mark);
         // swipe-left to reply (56px threshold) + long-press menu (150ms) + dblclick reaction
-        let sx = 0, sy = 0, dx = 0, lpTimer = 0, lpFired = false, moved = false;
+        let sx = 0, sy = 0, dx = 0, lpTimer = 0, lpFired = false, lpPending = false;
+        let samples: { x: number; t: number }[] = [];
+        const endVelocity = (): number => {
+          // leftward speed (px/ms) over the last 100ms of the gesture
+          const last = samples[samples.length - 1];
+          if (!last) return 0;
+          const first = samples.find((s) => last.t - s.t <= 100) ?? last;
+          const dt = last.t - first.t;
+          if (dt <= 0) return first.x > last.x ? Number.POSITIVE_INFINITY : 0;
+          return (first.x - last.x) / dt;
+        };
         row.addEventListener('pointerdown', (e) => {
-          sx = e.clientX; sy = e.clientY; dx = 0; moved = false; lpFired = false;
+          sx = e.clientX; sy = e.clientY; dx = 0; lpFired = false; lpPending = true;
+          samples = [{ x: e.clientX, t: e.timeStamp }];
           lpTimer = window.setTimeout(() => {
+            if (!lpPending) return;
             lpFired = true;
             inner.style.transform = `scale(${TMA.motion.longPressScale})`;
             ctx.feedback.vibrate();
-            later(() => { inner.style.transform = ''; contextMenu(m); }, reduced() ? 1 : 90);
+            later(() => { inner.style.transform = ''; if (lpPending) contextMenu(m, row); }, reduced() ? 1 : 90);
           }, TMA.motion.longPressMs);
         });
         row.addEventListener('pointermove', (e) => {
           if (!sx) return;
           dx = e.clientX - sx;
-          if (Math.abs(dx) > 6 || Math.abs(e.clientY - sy) > 10) { moved = true; clearTimeout(lpTimer); }
+          samples.push({ x: e.clientX, t: e.timeStamp });
+          if (samples.length > 24) samples.shift();
+          if (!longPressWithinTolerance(dx, e.clientY - sy)) { lpPending = false; clearTimeout(lpTimer); }
           if (dx < 0 && Math.abs(dx) > Math.abs(e.clientY - sy)) {
-            inner.style.transform = `translateX(${Math.max(-84, dx)}px)`;
+            inner.style.transform = `translateX(${Math.max(-110, dx)}px)`;
             mark.style.opacity = String(Math.min(1, Math.abs(dx) / TMA.motion.swipeReplyPx));
-            mark.style.background = swipeReplyTriggered(dx) ? TMA.color.accent : 'rgba(142,142,147,.45)';
+            mark.style.background = swipeReplyTriggered(dx, endVelocity()) ? TMA.color.accent : 'rgba(142,142,147,.45)';
           }
         });
         const release = () => {
           clearTimeout(lpTimer);
-          if (!lpFired && swipeReplyTriggered(dx) && canWrite(state, activeId)) {
+          lpPending = false;
+          if (!lpFired && swipeReplyTriggered(dx, endVelocity()) && canWrite(state, activeId)) {
             replyTo = m; ctx.feedback.vibrate(); render('pop');
             return;
           }
           inner.style.transition = reduced() ? 'none' : `transform ${dur(240)}ms ${TMA.motion.easeOutBack}`;
           inner.style.transform = ''; mark.style.opacity = '0';
           later(() => { inner.style.transition = ''; }, 280);
-          sx = 0; dx = 0;
+          sx = 0; dx = 0; samples = [];
         };
         row.addEventListener('pointerup', release);
         row.addEventListener('pointercancel', release);
-        row.addEventListener('contextmenu', (e) => { e.preventDefault(); contextMenu(m); });
+        row.addEventListener('contextmenu', (e) => { e.preventDefault(); contextMenu(m, row); });
         row.addEventListener('dblclick', () => { toggleReaction(state, activeId, m.id); persist(); render('pop'); });
         row.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') contextMenu(m);
+          if (e.key === 'Enter') contextMenu(m, row);
           if (e.key.toLowerCase() === 'r' && canWrite(state, activeId)) { replyTo = m; render('pop'); }
         });
-        void moved;
         list.append(row);
       }
       if (c.typing && c.type === 'private') list.append(h('div', { class: 'tma-typing', testid: 'tma-typing', 'aria-label': '对方正在输入' }, h('i', {}), h('i', {}), h('i', {})));
+      list.addEventListener('scroll', () => {
+        const open = root.querySelector<HTMLElement & { __closeMenu?: () => void }>('[data-testid="tma-menu-wrap"]');
+        open?.__closeMenu?.();
+      }, { passive: true });
       // edge swipe-right back
       let ex = 0;
       list.addEventListener('pointerdown', (e) => { ex = e.clientX < 28 ? e.clientX : 0; });

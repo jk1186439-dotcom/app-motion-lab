@@ -4,7 +4,7 @@ import {
   advanceStatus, canWrite, deleteMessage, lastMessage, loadState, markRead,
   memoryKV, resetState, saveState, sendMessage, togglePinMessage, toggleSelect, toggleSubscribe,
 } from '../../apps/telegram/store';
-import { TMA, longPressTriggered, pullOffset, swipeReplyTriggered } from '../../apps/telegram/tokens';
+import { TMA, longPressTriggered, longPressWithinTolerance, pullOffset, swipeReplyTriggered } from '../../apps/telegram/tokens';
 
 describe('messenger mock data', () => {
   it('>=10 convs, >=50 msgs, >=3 groups, >=3 channels, unique ids, all kinds', () => {
@@ -104,12 +104,29 @@ describe('messenger tokens & thresholds', () => {
     expect(TMA.motion.sharedCurve).toBe('cubic-bezier(0.2, 0.0, 0.0, 1.0)');
   });
   it('56px swipe / 150ms long-press / 0.5 pull damping', () => {
-    expect(swipeReplyTriggered(-55)).toBe(false);
-    expect(swipeReplyTriggered(-56)).toBe(true);
-    expect(swipeReplyTriggered(80)).toBe(false);
+    expect(swipeReplyTriggered(-55, 1)).toBe(false);
+    expect(swipeReplyTriggered(-56, 1)).toBe(true);
+    expect(swipeReplyTriggered(80, 1)).toBe(false);
     expect(longPressTriggered(149)).toBe(false);
     expect(longPressTriggered(150)).toBe(true);
     expect(pullOffset(100)).toBe(50);
     expect(pullOffset(-20)).toBe(0);
+  });
+  it('swipe-reply velocity gate: slow drag past 56px does not fire, strong displacement does', () => {
+    expect(TMA.motion.swipeReplyVelocityPxPerMs).toBe(0.3);
+    expect(swipeReplyTriggered(-70, 0.1)).toBe(false); // slow: displacement only
+    expect(swipeReplyTriggered(-70, 0.3)).toBe(true); // at velocity threshold
+    expect(swipeReplyTriggered(-70, 2)).toBe(true); // fast flick
+    expect(swipeReplyTriggered(-96, 0)).toBe(true); // far past threshold, any speed
+    expect(swipeReplyTriggered(-95, 0)).toBe(false);
+  });
+  it('long-press 10px move tolerance', () => {
+    expect(TMA.motion.longPressMoveTolerancePx).toBe(10);
+    expect(longPressWithinTolerance(0, 0)).toBe(true);
+    expect(longPressWithinTolerance(6, 8)).toBe(true); // hypot = 10
+    expect(longPressWithinTolerance(11, 0)).toBe(false);
+    expect(longPressWithinTolerance(0, -14)).toBe(false);
+    expect(TMA.z.nav).toBeLessThan(TMA.z.menu);
+    expect(TMA.z.menu).toBeLessThan(TMA.z.overlay);
   });
 });
