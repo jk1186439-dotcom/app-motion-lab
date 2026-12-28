@@ -3,8 +3,7 @@
     "argv": [
       "/usr/bin/node",
       "/home/hatch/workspace/app-motion-lab/node_modules/.bin/playwright",
-      "test",
-      "src/tests/e2e/apps.spec.ts"
+      "test"
     ],
     "configFile": "/home/hatch/workspace/app-motion-lab/playwright.config.ts",
     "rootDir": "/home/hatch/workspace/app-motion-lab/src/tests/e2e",
@@ -121,12 +120,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1383,
+                  "duration": 2233,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:02.237Z",
+                  "startTime": "2026-12-28T18:51:57.168Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -155,12 +154,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1048,
+                  "duration": 911,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:03.780Z",
+                  "startTime": "2026-12-28T18:52:00.778Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -189,12 +188,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 864,
+                  "duration": 913,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:04.838Z",
+                  "startTime": "2026-12-28T18:52:01.700Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -223,12 +222,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2431,
+                  "duration": 2591,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:05.710Z",
+                  "startTime": "2026-12-28T18:52:02.618Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -257,12 +256,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 895,
+                  "duration": 911,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:08.143Z",
+                  "startTime": "2026-12-28T18:52:05.251Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -291,12 +290,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1207,
+                  "duration": 1213,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:09.045Z",
+                  "startTime": "2026-12-28T18:52:06.165Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -325,12 +324,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 978,
+                  "duration": 1084,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:10.254Z",
+                  "startTime": "2026-12-28T18:52:07.383Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -359,12 +358,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1386,
+                  "duration": 1490,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:11.236Z",
+                  "startTime": "2026-12-28T18:52:08.484Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -393,12 +392,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2736,
+                  "duration": 2713,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:12.625Z",
+                  "startTime": "2026-12-28T18:52:09.977Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -427,12 +426,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1541,
+                  "duration": 1715,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:15.366Z",
+                  "startTime": "2026-12-28T18:52:12.694Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -461,12 +460,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1355,
+                  "duration": 1365,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:16.910Z",
+                  "startTime": "2026-12-28T18:52:14.412Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -495,12 +494,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1221,
+                  "duration": 1212,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:18.269Z",
+                  "startTime": "2026-12-28T18:52:15.782Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -529,12 +528,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 807,
+                  "duration": 768,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:19.494Z",
+                  "startTime": "2026-12-28T18:52:17.043Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -563,12 +562,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 870,
+                  "duration": 849,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:20.305Z",
+                  "startTime": "2026-12-28T18:52:17.813Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -597,12 +596,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 758,
+                  "duration": 816,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:21.178Z",
+                  "startTime": "2026-12-28T18:52:18.665Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -631,12 +630,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1051,
+                  "duration": 1283,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:21.939Z",
+                  "startTime": "2026-12-28T18:52:19.485Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -665,12 +664,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9851,
+                  "duration": 9899,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:22.993Z",
+                  "startTime": "2026-12-28T18:52:20.771Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -699,12 +698,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6969,
+                  "duration": 7028,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:32.848Z",
+                  "startTime": "2026-12-28T18:52:30.674Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -733,12 +732,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 760,
+                  "duration": 757,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:39.839Z",
+                  "startTime": "2026-12-28T18:52:37.704Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -767,12 +766,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 386,
+                  "duration": 429,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T18:16:40.603Z",
+                  "startTime": "2026-12-28T18:52:38.465Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -786,13 +785,601 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "telegram.spec.ts",
+      "file": "telegram.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "1 list >=10 convs, category tabs filter",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:38.991Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-c5d0f78b8e63ae962f2b",
+          "file": "telegram.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "2 private send: bubble, status to read, unread cleared",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:41.146Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-c56293a78bfc6c26acd8",
+          "file": "telegram.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "3 swipe-left past 56px triggers reply quote",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2071,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:43.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-1585f0a6936bd1820a2d",
+          "file": "telegram.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "4 long-press menu: copy/pin/delete/select",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:45.569Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-b30401f0c667803e3dec",
+          "file": "telegram.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "5 sticker + big emoji without bubble",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:48.298Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-5d33a03faaf12b381a12",
+          "file": "telegram.spec.ts",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "6 voice playback progress advances",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3343,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:50.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-f89f6e8b68d98da2398f",
+          "file": "telegram.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "7 channel read-only + subscribe toggle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1415,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:54.113Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-f768bca8e70eb5a89b65",
+          "file": "telegram.spec.ts",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "8 group writable + @mention highlight",
+          "ok": true,
+          "tags": [
+            "mention"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1537,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:55.530Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-b903d52b0047e86756bb",
+          "file": "telegram.spec.ts",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "title": "9 bottom tab indicator 250ms + contacts/settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1354,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:57.071Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-a022386d1f99844aa5db",
+          "file": "telegram.spec.ts",
+          "line": 165,
+          "column": 1
+        },
+        {
+          "title": "10 glass theme nav blur token",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:58.429Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-5732cf68b93366b172be",
+          "file": "telegram.spec.ts",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "11 reduced-motion downgrades transition",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1205,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:52:59.451Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-8055650fe316993a8ee1",
+          "file": "telegram.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "12 375px no overflow, touch targets >=44",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1442,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:53:00.660Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-3d4564c3463bb3fa7ea5",
+          "file": "telegram.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "13 refresh restores conv via id route; silent send; emoji panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:53:02.104Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-8563249703fa0fcfb854",
+          "file": "telegram.spec.ts",
+          "line": 211,
+          "column": 1
+        },
+        {
+          "title": "14 other apps regression spot-check",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2927,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:53:04.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-f0569c3f4202fbea7972",
+          "file": "telegram.spec.ts",
+          "line": 233,
+          "column": 1
+        },
+        {
+          "title": "15 long-press tolerance cancels, menu focus management + aria-label",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2414,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:53:07.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-47fe178b9d164bc589ff",
+          "file": "telegram.spec.ts",
+          "line": 253,
+          "column": 1
+        },
+        {
+          "title": "16 scrolling chat closes context menu; glass nav isolation/overscroll",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:53:10.056Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-4c195a8888a7c5277f9e",
+          "file": "telegram.spec.ts",
+          "line": 292,
+          "column": 1
+        },
+        {
+          "title": "17 swipe-reply velocity gate: slow drag no fire, fast flick fires",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2847,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T18:53:11.624Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81946fad69cb7ff6a590-c179520677627f73e763",
+          "file": "telegram.spec.ts",
+          "line": 323,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T18:16:01.639Z",
-    "duration": 39511.678,
-    "expected": 20,
+    "startTime": "2026-12-28T18:51:55.405Z",
+    "duration": 79258.908,
+    "expected": 37,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
