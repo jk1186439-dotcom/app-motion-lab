@@ -1,4 +1,4 @@
-import{d as e,f as t,p as n,r,t as a}from"./index-D0oidZqe.js";import{i}from"./gestures-DImpfhWN.js";var o=[{id:`m1`,from:`项目组`,subject:`周五演示安排确认`,preview:`演示顺序和设备清单已更新，请查收附件说明…`,body:`大家好：
+import{d as e,f as t,p as n,r,t as a}from"./index-BCR9CgVv.js";import{i}from"./gestures-DImpfhWN.js";var o=[{id:`m1`,from:`项目组`,subject:`周五演示安排确认`,preview:`演示顺序和设备清单已更新，请查收附件说明…`,body:`大家好：
 
 周五演示的顺序已经排定，我们组第三个上场。请提前 15 分钟到场调试设备，演示文件请在周四晚前提交到共享目录。
 
