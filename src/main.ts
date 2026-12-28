@@ -19,6 +19,7 @@ const settings: Settings = {
   reduced: saved.reduced, sound: saved.sound,
 };
 let currentApp = appById(route.app ?? store.get(`${NS}:lastApp`, 'chat'));
+let currentId = route.id;
 let currentScreen = route.screen && currentApp.screens.some((s) => s.id === route.screen) ? route.screen : currentApp.defaultScreen;
 let destroy: (() => void) | null = null;
 let loadSeq = 0;
@@ -46,7 +47,9 @@ function applySettings(): void {
   renderPanel(); renderStatus();
 }
 function syncUrl(): void {
-  history.replaceState(null, '', buildHash({ app: currentApp.id, screen: currentScreen, theme: settings.theme, motion: String(settings.speed) }));
+  const hashId = new URLSearchParams(location.hash.replace(/^#\/?\??/, '')).get('id');
+  if (hashId) currentId = hashId;
+  history.replaceState(null, '', buildHash({ app: currentApp.id, screen: currentScreen, theme: settings.theme, motion: String(settings.speed), ...(currentApp.id === 'telegram' && currentId ? { id: currentId } : {}) }));
 }
 function renderStatus(): void {
   const scr = currentApp.screens.find((s) => s.id === currentScreen);

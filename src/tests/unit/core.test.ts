@@ -5,9 +5,9 @@ import { store, appStorage } from '../../lib/storage';
 import { springStep, scaled } from '../../motion/tokens';
 
 describe('registry', () => {
-  it('16 apps, unique ids, complete fields', () => {
-    expect(APPS).toHaveLength(16);
-    expect(new Set(APPS.map((a) => a.id)).size).toBe(16);
+  it('17 apps, unique ids, complete fields', () => {
+    expect(APPS).toHaveLength(17);
+    expect(new Set(APPS.map((a) => a.id)).size).toBe(17);
     for (const a of APPS) {
       expect(a.name && a.description && a.accent && a.icon).toBeTruthy();
       expect(a.screens.length).toBeGreaterThanOrEqual(3);
